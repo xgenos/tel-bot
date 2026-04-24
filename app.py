@@ -32,7 +32,7 @@ print("ARMEDIAS App Loading...")
 
 # --- AUTHENTICATION ---
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
-_ADMIN_PASS_HASH = generate_password_hash(os.environ.get("ADMIN_PASS", "telegram2026"))
+_ADMIN_PASS_HASH = generate_password_hash(os.environ.get("ADMIN_PASS", "telegram2026"), method='pbkdf2:sha256')
 
 # --- BRUTE FORCE PROTECTION ---
 _login_attempts = defaultdict(list)
